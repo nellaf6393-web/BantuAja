@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BantuAja</title>
+<meta name="claude:search" content="BantuAja adalah aplikasi pemesanan jasa: teman jalan, antar jemput, jasa suruh, bersih-bersih, angkut barang, dan bongkar muat. Pengguna memilih layanan, mengisi formulir, lalu mengirim pesanan lewat WhatsApp.">
+<style>
+:root{--bg:#f4f7f5;--card:#fff;--ink:#14231d;--mut:#5d6f67;--line:#dbe5e0;--brand:#0b7a53;--on:#fff;--soft:#e3f3ec;--acc:#ffc247}
+@media (prefers-color-scheme:dark){:root{--bg:#0f1613;--card:#18221e;--ink:#e8f1ed;--mut:#9db0a7;--line:#2b3a34;--brand:#3ecf96;--on:#06251a;--soft:#1f3329}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+main,header div{max-width:520px;margin:auto;padding:16px}
+h2{font-size:1.15rem;margin:8px 0}p{margin:6px 0}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>header{background:var(--brand);color:var(--on)}header h1{margin:0;font-size:1.8rem}header h1 span{background:var(--acc);color:#14231d;border-radius:8px;padding:0 8px;margin-left:2px}</style>
+<header><div><h1 style="display:flex;align-items:center;gap:10px"><svg width="44" height="44" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="50" fill="#fff"/><path d="M31 22H52C73 22 75 45 62 49C79 54 76 78 54 78H31Z M43 33V44H51C60 44 60 33 51 33Z M43 55V67H53C63 67 63 55 53 55Z" fill="#0b7a53" fill-rule="evenodd"/><circle cx="76" cy="75" r="17" fill="#ffc247"/><path d="M68 75l6 6 11-12" fill="none" stroke="#14231d" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg><div style="padding:0;margin:0">Bantu<span>Aja</span></div></h1><p><b>Butuh bantuan? BantuAja!</b><br>Teman jalan sampai angkat barang, tinggal pesan.</p></div></header>
+<style>
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.svc,.org{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;text-align:left;color:inherit;font:inherit;cursor:pointer}
+.svc b{display:block}.svc i{font-style:normal;font-size:2rem}.svc small,.org small{color:var(--mut);display:block}
+.back{background:none;border:0;color:var(--brand);font:600 1rem system-ui;padding:6px 0;cursor:pointer}
+label{display:block;font-weight:600;margin:12px 0 4px}
+input,textarea,select{width:100%;padding:11px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font:inherit}
+.org{display:flex;gap:12px;width:100%;margin:8px 0;align-items:center}
+.org[aria-pressed=true]{border:2px solid var(--brand);background:var(--soft)}
+.av{flex:none;width:46px;height:46px;border-radius:50%;background:var(--acc);color:#14231d;display:grid;place-items:center;font-weight:700}
+.note{background:var(--soft);border-radius:10px;padding:10px 12px;font-size:.9rem}
+.btn{display:block;width:100%;margin-top:14px;padding:13px;border:0;border-radius:12px;background:var(--brand);color:var(--on);font:700 1rem system-ui;text-align:center;text-decoration:none;cursor:pointer}
+pre{white-space:pre-wrap;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px;font:.92rem/1.5 system-ui}
+#err{color:#d33;font-weight:600}
+</style>
+<main id="app"></main>
+<style>#bayar{max-width:520px;margin:auto;padding:0 16px}.rek{display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:8px 0}.rek b{display:block}.rek button{background:var(--soft);color:var(--brand);border:0;border-radius:8px;padding:8px 14px;font:600 .9rem system-ui;cursor:pointer}</style>
+<section id="bayar"><h2>Pembayaran</h2>
+<div class="rek"><span><b>DANA</b>085806031993</span><button data-no="085806031993">Salin</button></div>
+<div class="rek"><span><b>Bank BNI</b>2165609442</span><button data-no="2165609442">Salin</button></div>
+<div class="rek"><span><b>Bank BCA</b>3580608166</span><button data-no="3580608166">Salin</button></div>
+<p class="note">Bayar setelah harga disepakati, cek nama penerima sebelum transfer, lalu kirim bukti bayar lewat WhatsApp.</p></section>
+<style>footer{text-align:center;color:var(--mut);font-size:.9rem;padding:8px 16px 28px}footer a{color:var(--brand)}</style>
+<footer>WhatsApp: <a href="https://wa.me/6285806031993" target="_blank" rel="noopener">085806031993</a></footer>
+<script>
+const WA="6285806031993";
+const ORANG=["Nela","Dimas","Masod","Alvin"].map(nama=>({nama,info:"Teman jalan BantuAja"}));
+const S={
+ teman:{i:"🚶",n:"Teman Jalan",d:"Ditemani ngopi, belanja, acara",h:"50 ribu / 3 jam",t:"Rp50.000 untuk 3 jam. Lebih dari itu tambah Rp10.000 per jam.",f:[["tujuan","Mau ke mana / kegiatan apa?"],["lokasi","Titik ketemu"],["durasi","Lama ditemani",["3 jam atau kurang","4 jam","5 jam","6 jam","7 jam","8 jam"]]]},
+ antar:{i:"🛵",n:"Antar Jemput",d:"Sekolah, kerja, stasiun",h:"mulai 30 ribu",t:"Jarak dekat Rp30.000–70.000. Jarak jauh Rp120.000–300.000. Harga pasti dikonfirmasi lewat chat.",f:[["jemput","Alamat jemput"],["tujuan","Alamat tujuan"],["kendaraan","Kendaraan",["Motor","Mobil"]]]},
+ suruh:{i:"🛍️",n:"Jasa Suruh",d:"Beli, ambil, antre, kirim",f:[["tugas","Minta tolong apa?",1],["lokasi","Alamat / lokasi"]]},
+ bersih:{i:"🧹",n:"Bersih-Bersih",d:"Rumah, kos, kantor",h:"100 ribu / s.d. 6 jam",t:"Rp100.000 untuk pengerjaan sampai 6 jam. Lebih dari itu disepakati lewat chat.",f:[["tempat","Jenis tempat",["Rumah","Kos / kamar","Kantor","Lainnya"]],["alamat","Alamat"],["detail","Bagian yang dibersihkan",1]]},
+ angkut:{i:"🚚",n:"Angkut Barang",d:"Kirim dan angkut barang",f:[["barang","Barang yang diangkut",1],["asal","Alamat ambil"],["tujuan","Alamat antar"],["kendaraan","Kendaraan",["Motor","Mobil pick up"]]]},
+ muat:{i:"📦",n:"Bongkar Muat",d:"Pindahan, angkut barang",f:[["barang","Barang yang diangkut",1],["asal","Alamat asal"],["tujuan","Alamat tujuan"],["orang","Jumlah tenaga yang dibutuhkan",["1","2","3","4 atau lebih"]]]}};
+const app=document.getElementById("app");
+let st={v:{},pick:null,done:null};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const key=()=>S[location.hash.slice(1)]?location.hash.slice(1):null;
+function fields(k){return [["nama","Nama Anda"],...S[k].f,["bayar","Metode pembayaran",["DANA","Transfer BNI","Transfer BCA","Tunai"]],["tanggal","Tanggal","date"],["jam","Jam","time"],["catatan","Catatan (boleh kosong)",1]]}
+function input([id,l,t]){const v=esc(st.v[id]||"");let c;
+ if(Array.isArray(t))c=`<select id="${id}">${t.map(o=>`<option ${o===st.v[id]?"selected":""}>${o}</option>`).join("")}</select>`;
+ else if(t===1)c=`<textarea id="${id}" rows="3">${v}</textarea>`;
+ else c=`<input id="${id}" type="${t||"text"}" value="${v}">`;
+ return `<label for="${id}">${l}</label>${c}`}
+const REK={"DANA":["DANA","085806031993"],"Transfer BNI":["Bank BNI","2165609442"],"Transfer BCA":["Bank BCA","3580608166"]};
+function payBox(){const m=st.v.bayar,x=REK[m];if(x)return `<div class="rek"><span><b>Bayar ke ${x[0]}</b>${x[1]}</span><button type="button" id="norek" data-no="${x[1]}">Salin nomor</button></div><p class="note">Bayar setelah harga disepakati di chat, lalu kirim bukti bayar.</p>`;
+ return `<p class="note">Bayar tunai langsung ke petugas.</p>`}
+function render(){const k=key();
+ if(!k){app.innerHTML=`<h2>Pilih layanan</h2><div class="grid">${Object.entries(S).map(([k,s])=>`<button class="svc" data-go="${k}"><i>${s.i}</i><b>${s.n}</b><small>${s.d}</small>${s.h?`<small><strong>${s.h}</strong></small>`:""}</button>`).join("")}</div><p class="note" style="margin-top:14px">Harga disepakati lewat chat WhatsApp sebelum pekerjaan dimulai.</p>`;return}
+ const s=S[k];let h=`<button class="back" data-go="">← Semua layanan</button><h2>${s.i} ${s.n}</h2>`;
+ if(st.done){app.innerHTML=h+`<p>Cek pesanan Anda, lalu kirim ke WhatsApp.</p><pre>${esc(st.done)}</pre>${payBox()}<a class="btn" target="_blank" rel="noopener" href="https://wa.me/${WA}?text=${encodeURIComponent(st.done)}">Kirim lewat WhatsApp</a><button class="btn" id="copy">Salin pesan</button><p class="note">Jika WhatsApp tidak terbuka, salin pesan lalu kirim ke 085806031993.</p><button class="back" id="edit">Ubah pesanan</button>`;return}
+ if(s.t)h+=`<p class="note"><b>Tarif:</b> ${s.t}</p>`;
+ if(k==="teman")h+=`<p class="note">Khusus 18 tahun ke atas, kegiatan di tempat umum. Bukan layanan kencan atau layanan dewasa.</p><label>Pilih teman jalan</label>`+ORANG.map((o,i)=>`<button type="button" class="org" data-pick="${i}" aria-pressed="${st.pick===i}"><span class="av">${o.nama[0]}</span><span><b>${o.nama}</b><small>${o.info}</small></span></button>`).join("");
+ app.innerHTML=h+`<form novalidate>${fields(k).map(input).join("")}<p id="err" role="alert"></p><button class="btn">Lanjut</button></form>`}
+app.addEventListener("input",e=>{st.v[e.target.id]=e.target.value});
+app.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
+ if("go" in b.dataset){st={v:{nama:st.v.nama},pick:null,done:null};location.hash=b.dataset.go;render();scrollTo(0,0)}
+ else if(b.dataset.pick){st.pick=+b.dataset.pick;app.querySelectorAll(".org").forEach(x=>x.setAttribute("aria-pressed",x===b))}
+ else if(b.id==="norek"){navigator.clipboard.writeText(b.dataset.no).then(()=>b.textContent="Tersalin ✓").catch(()=>b.textContent="Salin manual")}
+ else if(b.id==="edit"){st.done=null;render()}
+ else if(b.id==="copy"){navigator.clipboard.writeText(st.done).then(()=>b.textContent="Tersalin ✓").catch(()=>b.textContent="Tekan lama teks di atas untuk menyalin")}});
+app.addEventListener("submit",e=>{e.preventDefault();const k=key(),err=document.getElementById("err"),f=fields(k);
+ f.forEach(([id])=>st.v[id]=document.getElementById(id).value.trim());
+ if(k==="teman"&&st.pick===null){err.textContent="Pilih teman jalan dulu.";return}
+ const m=f.find(([id])=>id!=="catatan"&&!st.v[id]);
+ if(m){err.textContent="Mohon isi: "+m[1];document.getElementById(m[0]).focus();return}
+ st.done=`Halo BantuAja, saya mau pesan *${S[k].n}*\n`+(k==="teman"?`Teman jalan: ${ORANG[st.pick].nama}\n`:"")+f.filter(([id])=>st.v[id]).map(([id,l])=>`${l.replace(" (boleh kosong)","").replace("?","")}: ${st.v[id]}`).join("\n");
+ if(k==="teman"){const jam=parseInt(st.v.durasi);st.done+=`\nPerkiraan tarif: Rp${(50000+Math.max(0,jam-3)*10000).toLocaleString("id-ID")}`}
+ render();scrollTo(0,0)});
+document.getElementById("bayar").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
+ navigator.clipboard.writeText(b.dataset.no).then(()=>b.textContent="Tersalin ✓").catch(()=>b.textContent="Salin manual")});
+addEventListener("hashchange",()=>{st.done=null;render()});
+const h=window.claude?.hot;h?.snapshot?.(()=>st);
+const start=d=>{if(d&&d.v)st=d;render()};
+h?.ready?h.ready(start):start(h?.data);
+</script>
+</body>
+</html>
